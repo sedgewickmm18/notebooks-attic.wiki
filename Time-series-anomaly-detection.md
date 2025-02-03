@@ -2,7 +2,7 @@ Welcome !
 
 This wiki is all about time series handling with a focus on anomaly scoring. It is, however, more a collection of unordered things (and thoughts). There are lots of overview articles, among them
 
-* (http://vldb.org/pvldb/vol15/p1779-wenig.pdf)[Anomaly Detection in Time Series: A Comprehensive Evaluation]
+* [Anomaly Detection in Time Series: A Comprehensive Evaluation](http://vldb.org/pvldb/vol15/p1779-wenig.pdf)
 * [Online model-based anomaly detection in multivariate time series: Taxonomy, survey, research challenges and future directions](https://doi.org/10.1016/j.engappai.2024.109323)
 
 numerous anomaly scoring benchmarks with implementation of various time series anomaly scorers.
