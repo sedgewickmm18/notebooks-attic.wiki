@@ -30,14 +30,22 @@ For more on dynamic time warping, what it is and why it is done and how to come 
 #### Tilde-Q 
 
 The authors of [Tilde-Q](https://arxiv.org/pdf/2210.15050) departed from DILATE and developed a similar, but simpler to compute loss function to achieve the same end.
-They propose a loss function with 3 terms to focus on
-* 
 
-<img height=50% width=50% src="https://github.com/user-attachments/assets/a445e8ff-a935-4003-ab6b-ec6d4216a85c" />
+They started with a table of 6 ways to distort a time series instance
+
+<img height=60% width=60%  src"https://github.com/user-attachments/assets/b30ffd36-8bc2-4810-965a-a9f42173b807" />
 
 
+and derive a loss function with 3 separate terms to focus on these 6 distortions.
 
-Again, another team came up recently with yet another solution that is faster to compute and focuses on how good a forecast follows the local trend. The paper can be found [here](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4960118).
+<img height=60% width=60% src="https://github.com/user-attachments/assets/a445e8ff-a935-4003-ab6b-ec6d4216a85c" />
+
+#### Trend loss
+
+An even more recent paper proposes yet another loss function that is faster to compute and focuses on how good a forecast follows the local trend. They departed from time series decomposition into trend, seasonalities and residuals (+ error terms). A good forecaster should capture these components, but since a forecaster's context doesn't necessarily contain a full season, it should at least render the current trend. So the loss function should penalize missing the trend. The paper can be found [here](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4960118).
+
+<img height=30% width=30% src="https://github.com/user-attachments/assets/01d7fe1e-fbe8-4c04-99e0-d11b06e970bc" />
+
 
 While the following examples of slightly 'tweaked' sine curves show roughly similar MSEs w.r.t. the original curve,
 
@@ -49,7 +57,7 @@ Trend-loss marks the last one, 'warped', as a complete outlier.
 
 
 
-While we cannot train foundation models with DILATE or Tilde-Q as loss functions, we can certainly assess the accuracy of a forecast.
+While we cannot train foundation models with DILATE, Tilde-Q or Trend loss as loss functions, we can certainly assess the accuracy of a forecast with it.
 
 
 
