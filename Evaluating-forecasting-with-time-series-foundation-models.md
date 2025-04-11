@@ -79,14 +79,42 @@ Now we're attempting to forecast Solar panel data with TTM to assess the forecas
 
 A plot of a few days subset clearly shows the day-night rhythm
 
-<img height=30% width=30% src="https://github.com/user-attachments/assets/d753dd03-26b0-4fb6-a9d3-fd884d5d5b1a" />
+<img height=50% width=50% src="https://github.com/user-attachments/assets/d753dd03-26b0-4fb6-a9d3-fd884d5d5b1a" />
 
 
 To put a cap on frequencies I pass this data to a low-pass filter to compare forecasting with original data vs. "filtered" data.
 
-<img height=30% width=30% src="https://github.com/user-attachments/assets/f4fc388f-6aee-44ab-8cc6-f229c0474ac0" />
+<img height=50% width=50% src="https://github.com/user-attachments/assets/f4fc388f-6aee-44ab-8cc6-f229c0474ac0" />
 
 
+Focusing on a single feature, 'Power_kw', we get the following plot (standard scaled, original data above, filtered data below).
+
+<img height=50% width=50% src="https://github.com/user-attachments/assets/29c01b94-4e2b-4b6d-84e7-27d5e89d9256" />
 
 
-TBD
+Comparing Zero-Shot vs Fine-tuned forecasting of the original data (with Shift, AMP and Phase as components of TildeQ loss)
+
+```
+Zeroshot Loss: MSE 0.8725482821464539, Shift 0.3846181035041809, AMP 0.304521769285202, Phase 1.8432905673980713
+Finetune Loss: MSE 0.10197827219963074, Shift 0.16537857055664062, AMP 0.05737758427858353, Phase 0.8228316307067871
+```
+
+Fine-tuning improves things significantly and according to tildeq loss the bulk of improvement relates to better phase alignment.
+
+
+Plotting a few examples shows improved phase alignment
+
+<img height=50% width=50% src="https://github.com/user-attachments/assets/17653647-3c60-40bb-b1ee-96d28cbf9be7" />
+
+
+A cursory glance at the filtered data shows even better forecasting accuracy, for zero-shot and fine tuned.
+Unfortunately I have used a different feature for this plot after reusing the notebook for different purposes, but I remember similar effects for all features.
+
+<img height=50% width=50% src="https://github.com/user-attachments/assets/c62fe08a-55e2-4dce-82d6-8e9235d2e329" />
+
+#### Conclusion
+
+Zero shot forecasting accuracy is mediocre for the original Solar panel data. Passing data to a low pass filter doesn't improve accuracy significantly, only a bit. Zero-shot TTM doesn't pick up the day-night rhythm.
+
+Fine tuning TTM improves accuracy by a large degree, it's even better for the data passed through a low pass filter.
+
