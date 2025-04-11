@@ -12,38 +12,38 @@ with varying trends and seasonality
 
 Here is a single curve to get an impression
 
-![image](https://github.com/user-attachments/assets/78283663-1f2c-4bb8-8bb8-1c7f9dce6519)
+<img height=30% width=30% src="https://github.com/user-attachments/assets/78283663-1f2c-4bb8-8bb8-1c7f9dce6519" />
 
 Throwing TTM at it yields mixed results, light and shadow.
 
 Again a single example to highlight typical symptoms (of a mediocre forecast)
 
-![image](https://github.com/user-attachments/assets/9bcd51a1-8615-4afa-abcf-785deeb598d7)
+<img height=30% width=30% src="https://github.com/user-attachments/assets/9bcd51a1-8615-4afa-abcf-785deeb598d7" />
 
 Obviously the forecast ignore higher frequencies, it tries to find an average and follow the trend, but fails. It even reverses the ground truth's trend.
 
 Using trend loss, tildeq loss and MSE to assess the accuracies, we get a better picture.
-![image](https://github.com/user-attachments/assets/dc2e8eec-4f00-4a02-9f47-6d3af2ab3320)
+<img height=30% width=30% src="https://github.com/user-attachments/assets/dc2e8eec-4f00-4a02-9f47-6d3af2ab3320" />
 
 Apparently the worst forecasts are caused by a strong upward trend in the actual data, while a ground truth with almost no trend yield the best forecast - according to all loss functions.
 
-![image](https://github.com/user-attachments/assets/38293b09-548d-4524-af51-0f675e238bd8)
+<img height=30% width=30% src="https://github.com/user-attachments/assets/38293b09-548d-4524-af51-0f675e238bd8" />
 
 So a first conclusion is that TTM doesn't do well with non-stationary time series data.
 
-![image](https://github.com/user-attachments/assets/6a3c1529-4f28-433e-94bb-766843dd7ad5)
+<img height=30% width=30% src="https://github.com/user-attachments/assets/6a3c1529-4f28-433e-94bb-766843dd7ad5" />
 
-### Dealing with trends
+#### Dealing with trends
 
 Well, differencing helps to some degree, alternatively one could employ STL and decompose the data. Both should work with our synthetic data with a linear trend.
 
 STL decomposition of the 'bad' example with the exact periodicity of 21 yields the following
 
-![image](https://github.com/user-attachments/assets/706631f7-6f9c-42bf-93cb-f20a5f29352e)
+<img height=30% width=30% src="https://github.com/user-attachments/assets/706631f7-6f9c-42bf-93cb-f20a5f29352e" />
 
 Throwing TTM at the 3 components, trend, seasonal and residual, yields a decent, if not optimal forecast for season and residual
 
-![image](https://github.com/user-attachments/assets/a5bc3e27-a0d9-4be0-8ede-76e74c408bee)
+<img height=30% width=30% src="https://github.com/user-attachments/assets/a5bc3e27-a0d9-4be0-8ede-76e74c408bee" />
 
 Since we could simple extrapolate the trend it would do the trick. However, this won't work for typical real life data.
 
@@ -52,18 +52,23 @@ Since we could simple extrapolate the trend it would do the trick. However, this
 
 highlights the second weakness of time series foundation models: they do not work well with high frequency, high amplitude data
 
-![image](https://github.com/user-attachments/assets/2e94f2d5-a525-4445-a9e6-a785006649ec)
+<img height=30% width=30% src="https://github.com/user-attachments/assets/2e94f2d5-a525-4445-a9e6-a785006649ec" />
 
 
 Plotting the loss functions results for the family of generated curves
 
-![image](https://github.com/user-attachments/assets/a65eb8e9-ef77-4a04-ad2a-2eca13e2763e)
+<img height=30% width=30% src="https://github.com/user-attachments/assets/a65eb8e9-ef77-4a04-ad2a-2eca13e2763e" />
 
 shows that tilde-q and trend loss generally agree on higher frequencies lead to worse forecasts.
 
 
-### Conclusion
+#### Conclusion
 
 TTM 512,96 generally works well for mostly stationary time series data with a cap on frequency. The following article, [Beyond data scarcity: A frequency-driven framework for zero-shot forecasting](https://arxiv.org/pdf/2411.15743v1) suggests that this behavior is exhibited by most time series foundation models. (**Read**: TTM is not better or worse than others in that regard). The article comes up with the concepts of  **frequency confusion** and **frequency generalization**, the former is to be avoided while the latter is desired.
 
 The article proposes a framework to ensure that "the train set should span the predominant frequencies of the target domain". This framework allows to generate synthetic data sharing its dominant frequencies with those of the target domain for fine-tuning. (To be honest I'm not even sure whether the authors 'just' did fine-tuning or a full training run on synthetic data - it doesn't matter too much in our context).
+
+
+### Results with real-life data
+
+TBD
