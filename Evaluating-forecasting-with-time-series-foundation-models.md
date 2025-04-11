@@ -73,4 +73,20 @@ The article proposes a framework to ensure that "the train set should span the p
 
 ### Results with real-life data
 
+#### Solar panel data
+
+Now we're attempting to forecast Solar panel data with TTM to assess the forecasting accuracy
+
+A plot of a few days subset clearly shows the day-night rhythm
+
+<img height=30% width=30% src="https://github.com/user-attachments/assets/d753dd03-26b0-4fb6-a9d3-fd884d5d5b1a" />
+
+
+To put a cap on frequencies I pass this data to a low-pass filter to compare forecasting with original data vs. "filtered" data.
+
+<img height=30% width=30% src="https://github.com/user-attachments/assets/f4fc388f-6aee-44ab-8cc6-f229c0474ac0" />
+
+
+
+
 TBD
