@@ -20,4 +20,4 @@ For a discussion, see [Comparison of Missing Data Imputation Methods in Time Ser
 #### Special subjects
 
 * [Metamorphic testing and unsupervised anomaly scoring](https://github.com/sedgewickmm18/notebooks-attic/wiki/Metamorphic-testing-and-unsupervised-anomaly-scoring-for-univariate-time-series-data)
-* [Evaluation time series foundation model forecasts](https://github.com/sedgewickmm18/notebooks-attic/wiki/Evaluating-forecasts]
+* [Evaluation time series foundation model forecasts](https://github.com/sedgewickmm18/notebooks-attic/wiki/Evaluating-forecasts)
