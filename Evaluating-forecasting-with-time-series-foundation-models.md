@@ -1,8 +1,10 @@
 ### Introduction
 
-There is a generic page for determining how good a forecast is [here](https://github.com/sedgewickmm18/notebooks-attic/wiki/Prediction-errors-or-what-makes-a-forecast-useful) in this wiki.
+There is a generic page for determining how good a forecast can be found [here](https://github.com/sedgewickmm18/notebooks-attic/wiki/Prediction-errors-or-what-makes-a-forecast-useful) in this wiki.
 
 Here we apply the concepts to concrete forecasts provided by Zero-shot [Tiny Time Mixers](https://arxiv.org/abs/2401.03955), IBM's time series foundation model. I'm using the 512,96 version of the pretrained model from huggingface here.
+
+The notebook is available [here](https://github.com/sedgewickmm18/notebooks-attic/blob/main/Evaluating%20Zero-shot%20Tiny%20Time%20Mixers.ipynb)
 
 ### Synthetic data
 
