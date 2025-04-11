@@ -17,3 +17,7 @@ For a discussion, see [Comparison of Missing Data Imputation Methods in Time Ser
 * Interpreting the forecasting error can serve as a tool for anomaly detection. This is the realm of [conformal prediction](https://jmlr.csail.mit.edu/papers/volume9/shafer08a/shafer08a.pdf) where an area around the forecast is determined that likely covers the actual value. Adaptive conformal prediction allows to adjust this 'safe' area after distribution shifts (i.e. make the area bigger when the actual value falls outside of it.) For an implementation and links to paper navigate to the [online_conformal](https://github.com/salesforce/online_conformal) repository. Alternatively consult the [Mapie](https://mapie.readthedocs.io/en/latest/) python package's description.
 * Some alternative approaches to threshold selection for anomaly scoring are covered in this [subsection](https://github.com/sedgewickmm18/notebooks-attic/wiki/Anomaly-score-threshold-selection).
 
+#### Special subjects
+
+* [Metamorphic testing and unsupervised anomaly scoring](https://github.com/sedgewickmm18/notebooks-attic/wiki/Metamorphic-testing-and-unsupervised-anomaly-scoring-for-univariate-time-series-data)
+* [Evaluation time series foundation model forecasts](https://github.com/sedgewickmm18/notebooks-attic/wiki/Evaluating-forecasts]
