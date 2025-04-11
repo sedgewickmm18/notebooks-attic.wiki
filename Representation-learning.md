@@ -61,6 +61,8 @@ See also https://github.com/zacheberhart/Maximum-Mean-Discrepancy-Variational-Au
 
 While VMI-VAE solve the first issue with vanilla VAE, uninformative latent code, I still observe the 2nd one, Variance overestimation in feature space. A high mutual information (MI) target causes the VMI-VAE to **massively overfit** and it's hard to tell a priori what a reasonable MI target should be. *Note*: I haven't tried InfoVAE yet.
 
+The steps I've taken with mutual information maximization can be found [here](https://github.com/sedgewickmm18/notebooks-attic/blob/main/Mutual-information-representation-learning.ipynb). The original notebook had been published in kaggle under the Apache 2.0 license.
+
 
 #### To be read
 
