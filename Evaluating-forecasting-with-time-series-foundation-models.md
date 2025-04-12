@@ -118,6 +118,11 @@ To highlight improved accuracy I compare the histograms for zero-shot and few-sh
 
 <img height=50% width=50% src="https://github.com/user-attachments/assets/d16fd7a3-fe1c-4c24-8d41-92e4f2a1981c" />
 
+Passing data through a low pass filter significantly improves forecasting accuracy over using original data as the histogram with the zero-shot and few-shot losses for the full dataset shows
+
+<img height=50% width=50% src="https://github.com/user-attachments/assets/70442ca3-e109-4cec-aaa9-9fbf9d0d3759" />
+
+
 #### Conclusion
 
 Zero shot forecasting accuracy is mediocre for the original Solar panel data. Passing data to a low pass filter doesn't improve accuracy significantly, only a bit. Zero-shot TTM doesn't pick up the day-night rhythm.
