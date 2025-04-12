@@ -140,15 +140,17 @@ Passing through a standard scaler and low pass filter yields the following
 <img height=50% width=50% src="https://github.com/user-attachments/assets/1b79c73a-e307-43a9-a896-2f7002ea5a0c" />
 
 
-Focusing on univariate data first, we look at the flue gas inlet temperature, 'Fan A: Flue gas inlet temp'
+Focusing on univariate data first, we look at the flue gas inlet temperature, `Fan A: Flue gas inlet temp`,
 
-<img height=50% width=50% src="https://github.com/user-attachments/assets/bc74077b-341e-40d5-924b-e69626229a95 />
+<img height=50% width=50% src="https://github.com/user-attachments/assets/bc74077b-341e-40d5-924b-e69626229a95" />
 
 Some sample forecasts show mixed results with fine-tuned forecasts typically exhibiting higher accuracy.
 
 <img height=50% width=50% src="https://github.com/user-attachments/assets/1cde456c-5a79-4082-8274-ed6d61485af8" />
 
+To highlight improved accuracy I compare the histograms for zero-shot and few-shot losses for the entire dataset
 
+<img height=50% width=50% src="https://github.com/user-attachments/assets/d16fd7a3-fe1c-4c24-8d41-92e4f2a1981c" />
 
  
 
