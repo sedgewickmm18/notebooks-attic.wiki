@@ -114,11 +114,16 @@ Unfortunately I have used a different feature for this plot after reusing the no
 
 <img height=50% width=50% src="https://github.com/user-attachments/assets/c62fe08a-55e2-4dce-82d6-8e9235d2e329" />
 
+To highlight improved accuracy I compare the histograms for zero-shot and few-shot losses for the entire dataset
+
+<img height=50% width=50% src="https://github.com/user-attachments/assets/d16fd7a3-fe1c-4c24-8d41-92e4f2a1981c" />
+
 #### Conclusion
 
 Zero shot forecasting accuracy is mediocre for the original Solar panel data. Passing data to a low pass filter doesn't improve accuracy significantly, only a bit. Zero-shot TTM doesn't pick up the day-night rhythm.
 
 Fine tuning TTM improves accuracy by a large degree, it's even better for the data passed through a low pass filter.
+
 
 
 #### Flue gas desulfurization pump
@@ -148,9 +153,7 @@ Some sample forecasts show mixed results with fine-tuned forecasts typically exh
 
 <img height=50% width=50% src="https://github.com/user-attachments/assets/1cde456c-5a79-4082-8274-ed6d61485af8" />
 
-To highlight improved accuracy I compare the histograms for zero-shot and few-shot losses for the entire dataset
 
-<img height=50% width=50% src="https://github.com/user-attachments/assets/d16fd7a3-fe1c-4c24-8d41-92e4f2a1981c" />
 
  
 
