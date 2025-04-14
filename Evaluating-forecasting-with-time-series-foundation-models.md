@@ -166,4 +166,10 @@ Some sample forecasts show mixed results with fine-tuned forecasts typically exh
 
 The elements of surprise, i.e. sudden changes to the mode of operations such as switching off the pump, disrupt the forecasting process here. These particular period account for the worst forecasting losses observed.
  
+#### Next steps
+
+TTM (and other time series foundation models) support fine tuning with exogenous data. For example, irradiance in the case of solar panel data or switch positions of flue gas heat pumps, taking this exogenous data into account should significantly improve forecasting accuracy.
+
+TTM's decoder block, the components trained in the fine-tuning step, hosts a TinyTimeMixerBlock as 'exogenous mixer'
+See `./notebooks/tutorial/ttm_with_exog_tutorial.ipynb` in github.com/ibm-granite/granite-tsfm as reference.
 
