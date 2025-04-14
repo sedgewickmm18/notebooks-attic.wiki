@@ -77,7 +77,7 @@ I tried simple upsampling to deal with dominant high frequency signals and it wo
 
 #### Solar panel data
 
-<img height=50% width=50% src="https://github.com/user-attachments/assets/c4689792-e924-4b16-a115-90d006897433" />
+<img height=80% width=80% src="https://github.com/user-attachments/assets/c4689792-e924-4b16-a115-90d006897433" />
 
 
 I'm attempting to forecast Solar panel data with TTM to assess the forecasting accuracy for this real-life use case.
