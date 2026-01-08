@@ -57,10 +57,12 @@ sharing my model cache with the container as usual.
 I copied over the tuning files, exported the environment variables, and started granite-4 with
 
 ```
-vllm serve ibm-granite/granite-4.0-micro --gpu-memory-utilization 0.8 --port 8080 --enable-auto-tool-choice --tool-call-parser hermes
+vllm serve ibm-granite/granite-4.0-h-micro --gpu-memory-utilization 0.8 --port 8080 --enable-auto-tool-choice --tool-call-parser hermes
 ```
 
-and voilà granite-4.0-micro is served. 😊
+and voilà granite-4.0-h-micro is served. 😊
+
+See [granite-4.0-h-micro](https://huggingface.co/ibm-granite/granite-4.0-h-micro) for more information (4 attention layers, 36 mamba-2 blocks)
 
 #### Final words
 
