@@ -24,8 +24,10 @@ For the dirty hands-on works I departed from AMD's blog article [Run granite-4-0
 Modifications:
 
 * Accept RDNA 3.5 graphics architecture
+
    export HSA_OVERRIDE_GFX_VERSION=11.0.0
 * Modify the LLM constructor to limit the amount of gpu memory used to account for exclusive VRAM.
+
   `llm = LLM(model="ibm-granite/granite-4.0-micro", gpu_memory_utilization=0.8)`
 
 
@@ -64,4 +66,4 @@ and voilà granite-4.0-micro is served. 😊
 
 vLLM is way more sensitive to the underlying hardware and the system software stack than llama.cpp. There are limits to quantizations - I cannot run FP8, so I still need llama.cpp to run devstral-2, but ...
 
-compared to llama.cpp built for ROCM from [lemonade.ai](https://lemonade-server.ai/) running granite-4 feels faster, so it's worth the effort. Note: I have to numbers to back up this performance claim (yet).
+Compared to llama.cpp built for ROCM from [lemonade.ai](https://lemonade-server.ai/) running granite-4 on vLLM feels significantly faster, so it's worth the effort. Note: I have to numbers to back up this performance claim (yet).
