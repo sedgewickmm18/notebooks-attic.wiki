@@ -11,18 +11,51 @@ While inference on Granite-4.0 is significantly faster than its predecessors due
 
 My minicomputer is running on Fedora 44 (rawhide), because kernel 6.18 fixes a nasty bug causing the GPU to hang. I'm only using 8 GB of its 128 GB of memory as exclusive VRAM, so I have 120 GB of unified memory left for running models.
 
+
 I configured the linux kernel parameters as follows
 ```
 BOOT_IMAGE=(hd0,gpt5)/vmlinuz-6.18.0-65.fc44.x86_64 root=UUID=26b0fd99-8db8-4db8-9fc6-95f6fa4e4bd0 ro rootflags=subvol=root rhgb quiet amd_iommu=off amdgpu.cwsr_enable=0 amdgpu.gttsize=131072 ttm.pages_limit=33554432 amdttm.page_pool_size=33554432
 ```
+See [here](https://github.com/ROCm/ROCm/issues/5724) for more background
 
 
-For the dirty hands-on works I departed from AMD's blog article [Run granite-4-0 models with AMD Instinct GPUs](https://www.amd.com/en/developer/resources/technical-articles/2025/run-granite-4-0-models-with-amd-instinct-gpus.html). So I pulled the specific docker image, did a few minor modifications, set a few environment variables - mostly `HSA_OVERRIDE_GFX_VERSION=11.0.0`, gave it a go and watched it reacting to the prompts.
+For the dirty hands-on works I departed from AMD's blog article [Run granite-4-0 models with AMD Instinct GPUs](https://www.amd.com/en/developer/resources/technical-articles/2025/run-granite-4-0-models-with-amd-instinct-gpus.html). So I pulled the specific docker image, rocm/vllm-dev:granite_4_preview, and slightly modified the setup after starting the container.
 
 Modifications:
 
-* export HSA_OVERRIDE_GFX_VERSION=11.0.0
-* modify the LLM constructor to take the additional argument 
+* Accept RDNA 3.5 graphics architecture
+   export HSA_OVERRIDE_GFX_VERSION=11.0.0
+* Modify the LLM constructor to limit the amount of gpu memory used to account for exclusive VRAM.
+  `llm = LLM(model="ibm-granite/granite-4.0-micro", gpu_memory_utilization=0.8)`
 
-#### 
+
+#### Bringing the results over to a 'standard' vLLM container
+
+Donato Capitella aka kyuz0 provides vLLM docker containers with the latest-and-greatest ROCM libraries for RDNA 3.5 based GPU architectures. I prefer his docker image because he publishes Dockerfile and benchmark results on [github](https://kyuz0.github.io/amd-strix-halo-vllm-toolboxes/)
+
+I'd also like to point out his non-hardware related video series about ML/AI topics [here](https://llm-chronicles.com/).
+
+
+So I pulled `docker.io/kyuz0/vllm-therock-gfx1151:latest` and followed the recipe for Granite-3.3 first. Granite-3.3's architecture is pretty straight-forward so I don't need any sophisticated backend for GEMM, generic matrix multiplication, such as Triton, AITER etc. 
+
+That worked well, so I proceeded to Granite 4.0 - and crashed my box with the Triton backend. Not good.
+
+When the machine came back I planned to avoid the Triton backend and copied over the pytorch TunableOps files on the granite-4.0 specific docker container along with the environment variable settings. You'll find these settings along with the files in the `data/afo_granite4` subdirectory to pull the granite4 container and copy the files from there.
+
+Now I started the container again
+
+```
+docker run --rm -it --privileged --device=/dev/kfd --device=/dev/dri --network=host --group-add video --group-add render -v /home/markus/.cache/huggingface:/root/.cache/huggingface --name granite4 docker.io/kyuz0/vllm-therock-gfx1151 bash
+```
+
+sharing my model cache with the container as usual.
+
+I copied over the tuning files, exported the environment variables, and started granite-4 with
+
+```
+vllm serve ibm-granite/granite-4.0-micro --gpu-memory-utilization 0.8 --port 8080 --enable-auto-tool-choice --tool-call-parser hermes
+```
+
+
+
 
