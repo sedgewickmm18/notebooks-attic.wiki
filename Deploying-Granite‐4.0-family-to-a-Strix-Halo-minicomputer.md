@@ -36,11 +36,13 @@ Donato Capitella aka kyuz0 provides vLLM docker containers with the latest-and-g
 I'd also like to point out his non-hardware related video series about ML/AI topics [here](https://llm-chronicles.com/).
 
 
-So I pulled `docker.io/kyuz0/vllm-therock-gfx1151:latest` and followed the recipe for Granite-3.3 first. Granite-3.3's architecture is pretty straight-forward so I don't need any sophisticated backend for GEMM, generic matrix multiplication, such as Triton, AITER etc. 
+So I pulled `docker.io/kyuz0/vllm-therock-gfx1151:latest` and followed the recipe for Granite-3.3 first. Granite-3.3's architecture is pretty straight-forward so it's less demanding on torch's backend for GEMM. At least that's what I come to believe ..
 
-That worked well, so I proceeded to Granite 4.0 - and crashed my box with the Triton backend. Not good.
+That worked pretty well, so I proceeded to Granite 4.0 - and crashed my box with the . Not good.😪
 
-When the machine came back I planned to avoid the Triton backend and copied over the pytorch TunableOps files on the granite-4.0 specific docker container along with the environment variable settings. You'll find these settings along with the files in the `data/afo_granite4` subdirectory to pull the granite4 container and copy the files from there.
+When the machine came back I planned to mimic what the AMD IBM joint team had been doing and copied over the pytorch TunableOps files on the granite-4.0 specific docker container along with the environment variable settings. You'll find these settings along with the files in the `data/afo_granite4` subdirectory - no need to pull the entire image and copy stuff between two docker containers.
+
+Note that the tuning has been run on a different architecture (gfx942 instead of gfx1151) with different ROCM library versions (7.0.0 instead of 7.11), but fortunately this is ignored.
 
 Now I started the container again
 
@@ -56,6 +58,10 @@ I copied over the tuning files, exported the environment variables, and started 
 vllm serve ibm-granite/granite-4.0-micro --gpu-memory-utilization 0.8 --port 8080 --enable-auto-tool-choice --tool-call-parser hermes
 ```
 
+and voilà granite-4.0-micro is served. 😊
 
+#### Final words
 
+vLLM is way more sensitive to the underlying hardware and the system software stack than llama.cpp. There are limits to quantizations - I cannot run FP8, so I still need llama.cpp to run devstral-2, but ...
 
+compared to llama.cpp built for ROCM from [lemonade.ai](https://lemonade-server.ai/) running granite-4 feels faster, so it's worth the effort. Note: I have to numbers to back up this performance claim (yet).
