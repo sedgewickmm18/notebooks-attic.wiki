@@ -9,14 +9,17 @@ While inference on Granite-4.0 is significantly faster than its predecessors due
 
 #### Preparing the environment
 
-My minicomputer is running on Fedora 44 (rawhide), because kernel 6.18 fixes a nasty bug causing the GPU to hang. I'm only using 8 GB of its 128 GB of memory as exclusive VRAM, so I have 120 GB of unified memory left for running models.
+My minicomputer is running on Fedora 44 (rawhide), because kernel 6.18 fixes a nasty bug causing the GPU to hang. I'm only using 4 GB of its 128 GB of memory as exclusive VRAM, so I have 124 GB of unified memory left for running models.
 
 
 I configured the linux kernel parameters as follows
 ```
-BOOT_IMAGE=(hd0,gpt5)/vmlinuz-6.18.0-65.fc44.x86_64 root=UUID=26b0fd99-8db8-4db8-9fc6-95f6fa4e4bd0 ro rootflags=subvol=root rhgb quiet amd_iommu=off amdgpu.cwsr_enable=0 amdgpu.gttsize=131072 ttm.pages_limit=33554432 amdttm.page_pool_size=33554432
+BOOT_IMAGE=(hd0,gpt5)/vmlinuz-6.18.0-65.fc44.x86_64 root=UUID=26b0fd99-8db8-4db8-9fc6-95f6fa4e4bd0 ro rootflags=subvol=root rhgb quiet amd_iommu=off amdgpu.cwsr_enable=0 amdgpu.gttsize=126976 ttm.pages_limit=32505856 amdttm.page_pool_size=32505856
 ```
 See [here](https://github.com/ROCm/ROCm/issues/5724) for more background
+and also [here](https://github.com/kyuz0/amd-strix-halo-vllm-toolboxes) for the settings
+
+Initially I had gttsize set to 131072 (all of 128 GB) which caused larger models with larger KV cache to eat into my exclusive VRAM causing the screen to simply go dark.
 
 
 For the dirty hands-on works I departed from AMD's blog article [Run granite-4-0 models with AMD Instinct GPUs](https://www.amd.com/en/developer/resources/technical-articles/2025/run-granite-4-0-models-with-amd-instinct-gpus.html). So I pulled the specific docker image, rocm/vllm-dev:granite_4_preview, and slightly modified the setup after starting the container.
@@ -63,6 +66,8 @@ vllm serve ibm-granite/granite-4.0-h-micro --gpu-memory-utilization 0.8 --port 8
 and voilà granite-4.0-h-micro is served. 😊
 
 See [granite-4.0-h-micro](https://huggingface.co/ibm-granite/granite-4.0-h-micro) for more information (4 attention layers, 36 mamba-2 blocks)
+
+With proper kernel setting - see above - I have been able to also serve the largest model of the family, ibm-granite/granite-4.0-h-small.
 
 #### Final words
 
