@@ -20,6 +20,11 @@ To build llama.cpp for AMD GPUs and iGPUs there are two alternatives, [Vulkan](h
 
 * vLLM
 
+<img src="https://docs.vllm.ai/en/latest/assets/logos/vllm-logo-text-light.png" height=20% width=20% />
+
+
+[vLLM](https://docs.vllm.ai/en/latest/) is much more tricky to install: it is closer to depends on pytorch, transformers library, triton language for specific kernels, hardware support for quantization etc. To avoid any dependency woes I looked for a vLLM container and found the [vLLM toolbox](https://github.com/kyuz0/amd-strix-halo-vllm-toolboxes), specifically built for 
+
 
 There is no support for SGLang yet and I haven't come across any docker image yet. The [ticket](https://github.com/sgl-project/sglang/issues/5131) for Strix Halo support has been automatically closed due to inactivity, so apparently there are no plans.
 
