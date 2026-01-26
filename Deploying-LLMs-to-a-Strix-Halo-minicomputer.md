@@ -8,11 +8,11 @@ I installed Fedora 44 (rawhide) because I wanted to pull in the latest kernel, 6
 
 Basically there are two alternatives for plain inference:
 
-* llama.cpp family
+#### llama.cpp family
 <img src="https://user-images.githubusercontent.com/1991296/230134379-7181e485-c521-4d23-a0d6-f7b3b61ba524.png" height=20% width=20% />
 
 llama.cpp is the premium choice for quantized models: for many LLMs you can choose between different quantization levels and strike a very detailed balance between memory footprint and token prediction accuracy.
-So if you want to run a large model (like gpt-oss-120) on 124GB, llama.cpp is your choice.
+So if you want to run a large model like gpt-oss-120 with decent KV cache on 124GB, llama.cpp is your choice.
 
 To build llama.cpp for AMD GPUs and iGPUs there are two alternatives, [Vulkan](https://vulkan.org/) and [ROCm](https://github.com/ROCm/ROCm). I had some issues with the Vulkan based llama.cpp installation that comes with LMStudio such as garbled output and the ROCM based one doesn't support my hardware, so I had to turn elsewhere. I ended up with (lemonade.ai)[https://github.com/lemonade-sdk], specifically with the llama.cpp on ROCm build that is part of it. 
 
@@ -20,7 +20,7 @@ To build llama.cpp for AMD GPUs and iGPUs there are two alternatives, [Vulkan](h
 
 <br>
 
-* vLLM
+#### vLLM
 
 <img src="https://docs.vllm.ai/en/latest/assets/logos/vllm-logo-text-light.png" height=20% width=20% />
 
@@ -33,7 +33,26 @@ vLLM operates closer to the hardware, so support for quantization or certain mat
 
 It also took some efforts to [deploy Granite-4](https://github.com/sedgewickmm18/notebooks-attic/wiki/Deploying-Granite%E2%80%904.0-family-to-a-Strix-Halo-minicomputer) due to the mamba-2 blocks.
 
+#### Others
 
 There is no support for SGLang yet and I haven't come across any docker image yet. The [ticket](https://github.com/sgl-project/sglang/issues/5131) for Strix Halo support has been automatically closed due to inactivity, so apparently that's not on their roadmap.
 
 
+### Some results
+
+In contrast to the very detailed performance results [here](https://kyuz0.github.io/amd-strix-halo-vllm-toolboxes/) I can only report crude impressions:
+
+I started llama.cpp with
+`ROCBLAS_USE_HIPBLASLT=1 LD_LIBRARY_PATH=/home/markus/src/llama-lemonade build/llama-swap-linux-amd64 -listen 0.0.0.0:8080`
+activated `GLM-4.7-Flash-UD-Q8_K_XL.gguf` and let it process the ~16000 tokens initial context with all the tool descriptions
+for the data intelligence MCP server.
+
+Then I started the vllm docker container `localhost/vllm:latest` I've prepared before with
+
+```
+docker run --rm -it --privileged --device=/dev/kfd --device=/dev/dri --network=host --group-add video --group-add render -v /home/markus/.cache/huggingface:/root/.cache/huggingface --name vllm  localhost/vllm:latest bash
+```
+and fired up vllm to server GLM-4.7-Flash unquantized with
+`vllm serve zai-org/GLM-4.7-Flash --port 8080 --gpu-memory-utilization 0.9 --enable-auto-tool-choice --tool-call-parser glm47`
+
+It took ~40sec to process the initial context on llama.cpp vs. ~14 secs on vLLM. 
