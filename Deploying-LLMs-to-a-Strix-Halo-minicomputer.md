@@ -3,3 +3,25 @@ I bought an AMD Ryzen AI Max 395 minicomputer with 128GB last October to deploy,
 
 I installed Fedora 44 (rawhide) because I wanted to pull in the latest kernel, 6.18 at that time, to fix a nasty bug causing the GPU to hang - see [details](https://github.com/ROCm/ROCm/issues/5151). I configured it to use only 4 GB of its 128 GB of memory as exclusive VRAM, leaving 124 GB of unified memory for LLM stuff.
 
+
+### Inference
+
+Basically there are two alternatives for plain inference:
+
+* llama.cpp family
+<img src="https://user-images.githubusercontent.com/1991296/230134379-7181e485-c521-4d23-a0d6-f7b3b61ba524.png" height=20% width=20% />
+
+llama.cpp is the premium choice for quantized models: for many LLMs you can choose between different quantization levels and strike a very detailed balance between memory footprint and token prediction accuracy.
+So if you want to run a large model (like gpt-oss-120) on 124GB, llama.cpp is your choice.
+
+To build llama.cpp for AMD GPUs and iGPUs there are two alternatives, [Vulkan](https://vulkan.org/) and [ROCm](https://github.com/ROCm/ROCm). I had some issues with the Vulkan based llama.cpp installation that comes with LMStudio such as garbled output and the ROCM based one doesn't support my hardware, so I had to turn elsewhere. I ended up with (lemonade.ai)[https://github.com/lemonade-sdk], specifically with the llama.cpp on ROCm build that is part of it. 
+
+[ollama](https://ollama.com/) doesn't support Strix Halo (beyond experimental Vulkan support)
+
+* vLLM
+
+
+There is no support for SGLang yet and I haven't come across any docker image yet. The [ticket](https://github.com/sgl-project/sglang/issues/5131) for Strix Halo support has been automatically closed due to inactivity, so apparently there are no plans.
+
+
+[deploying Granite-4](https://github.com/sedgewickmm18/notebooks-attic/wiki/Deploying-Granite%E2%80%904.0-family-to-a-Strix-Halo-minicomputer)
