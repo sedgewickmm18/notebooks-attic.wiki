@@ -18,15 +18,22 @@ To build llama.cpp for AMD GPUs and iGPUs there are two alternatives, [Vulkan](h
 
 [ollama](https://ollama.com/) doesn't support Strix Halo (beyond experimental Vulkan support)
 
+<br>
+
 * vLLM
 
 <img src="https://docs.vllm.ai/en/latest/assets/logos/vllm-logo-text-light.png" height=20% width=20% />
 
 
-[vLLM](https://docs.vllm.ai/en/latest/) is much more tricky to install: it is closer to depends on pytorch, transformers library, triton language for specific kernels, hardware support for quantization etc. To avoid any dependency woes I looked for a vLLM container and found the [vLLM toolbox](https://github.com/kyuz0/amd-strix-halo-vllm-toolboxes), specifically built for 
+[vLLM](https://docs.vllm.ai/en/latest/) is much more tricky to install: it is closer to depends on pytorch, transformers library, triton language for specific kernels, hardware support for quantization etc. To avoid any dependency woes I looked for a vLLM container and found the [vLLM toolbox](https://github.com/kyuz0/amd-strix-halo-vllm-toolboxes), specifically built for my hardware. I build the docker container with the latest ROCm libraries, upgraded the transformers library in the running container and have been able to run various models natively
+
+vLLM operates closer to the hardware, so support for quantization or certain matrix operations is limited:
+- lack of FP8 support - see (vLLM FP8)[https://docs.vllm.ai/en/v0.5.0.post1/quantization/fp8.html]. As a result I cannot run devstral-small-2
+- torch._scaled_mm(), fast matrix multiplication for quantized data, is not supported - [here](https://gist.github.com/drisspg/783616821043ab4594b9784f556c6714). This hit me when running some AWQ-4bit quantized models.
+
+It also took some efforts to [deploy Granite-4](https://github.com/sedgewickmm18/notebooks-attic/wiki/Deploying-Granite%E2%80%904.0-family-to-a-Strix-Halo-minicomputer) due to the mamba-2 blocks.
 
 
-There is no support for SGLang yet and I haven't come across any docker image yet. The [ticket](https://github.com/sgl-project/sglang/issues/5131) for Strix Halo support has been automatically closed due to inactivity, so apparently there are no plans.
+There is no support for SGLang yet and I haven't come across any docker image yet. The [ticket](https://github.com/sgl-project/sglang/issues/5131) for Strix Halo support has been automatically closed due to inactivity, so apparently that's not on their roadmap.
 
 
-[deploying Granite-4](https://github.com/sedgewickmm18/notebooks-attic/wiki/Deploying-Granite%E2%80%904.0-family-to-a-Strix-Halo-minicomputer)
