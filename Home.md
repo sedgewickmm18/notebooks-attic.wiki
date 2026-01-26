@@ -13,4 +13,7 @@ I've 'borrowed' the figure above from the 2024 ACM SIGMOD blog article about [ti
 
 #### Large language models
 
-Now with LLMs in the foreground, I'll extend this wiki to cover topics around LLM deployment, fine tuning, tool development and others. The first page is about [deploying Granite-4](https://github.com/sedgewickmm18/notebooks-attic/wiki/Deploying-Granite%E2%80%904.0-family-to-a-Strix-Halo-minicomputer) to a Strix Halo (AMD RYZEN AI MAX+ 395 w/ Radeon 8060S) minicomputer.
+Now with LLMs in the foreground, I'll extend this wiki to cover topics around LLM deployment, fine tuning, tool development and others. 
+
+The first set of pages is about [deployment of LLMs](
+The first page is about [deploying LLMs](https://github.com/sedgewickmm18/notebooks-attic/wiki/Deploying-LLMs-to-a-Strix-Halo-minicomputer) to a Strix Halo (AMD RYZEN AI MAX+ 395 w/ Radeon 8060S) minicomputer.
