@@ -16,7 +16,7 @@ So if you want to run a large model like gpt-oss-120 with decent KV cache on 124
 
 To build llama.cpp for AMD GPUs and iGPUs there are two alternatives, [Vulkan](https://vulkan.org/) and [ROCm](https://github.com/ROCm/ROCm). I had some issues with the Vulkan based llama.cpp installation that comes with LMStudio such as garbled output and the ROCM based one doesn't support my hardware, so I had to turn elsewhere. I ended up with (lemonade.ai)[https://github.com/lemonade-sdk], specifically with the llama.cpp on ROCm build that is part of it. 
 
-[ollama](https://ollama.com/) doesn't support Strix Halo (beyond experimental Vulkan support)
+[ollama](https://ollama.com/) doesn't support Strix Halo (beyond experimental Vulkan support). I'm using [llama-swappo](https://github.com/kooshi/llama-swappo/) to provide an Ollama REST API and [llama-swap](https://github.com/mostlygeek/llama-swap) for an OpenAI compatible API.
 
 <br>
 
