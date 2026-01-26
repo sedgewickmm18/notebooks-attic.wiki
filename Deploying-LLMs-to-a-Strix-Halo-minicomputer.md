@@ -8,8 +8,8 @@ I installed Fedora 44 (rawhide) because I wanted to pull in the latest kernel, 6
 
 Basically there are two alternatives for plain inference:
 
-#### llama.cpp family
-<img src="https://user-images.githubusercontent.com/1991296/230134379-7181e485-c521-4d23-a0d6-f7b3b61ba524.png" height=20% width=20% />
+
+<img src="https://user-images.githubusercontent.com/1991296/230134379-7181e485-c521-4d23-a0d6-f7b3b61ba524.png" height=5% width=5% />
 
 llama.cpp is the premium choice for quantized models: for many LLMs you can choose between different quantization levels and strike a very detailed balance between memory footprint and token prediction accuracy.
 So if you want to run a large model like gpt-oss-120 with decent KV cache on 124GB, llama.cpp is your choice.
@@ -20,10 +20,9 @@ To build llama.cpp for AMD GPUs and iGPUs there are two alternatives, [Vulkan](h
 
 <br>
 
-#### vLLM
 
-<img src="https://docs.vllm.ai/en/latest/assets/logos/vllm-logo-text-light.png" height=20% width=20% />
 
+<img src="https://docs.vllm.ai/en/latest/assets/logos/vllm-logo-text-light.png" height=6% width=6% />
 
 [vLLM](https://docs.vllm.ai/en/latest/) is much more tricky to install: it is closer to depends on pytorch, transformers library, triton language for specific kernels, hardware support for quantization etc. To avoid any dependency woes I looked for a vLLM container and found the [vLLM toolbox](https://github.com/kyuz0/amd-strix-halo-vllm-toolboxes), specifically built for my hardware. I build the docker container with the latest ROCm libraries, upgraded the transformers library in the running container and have been able to run various models natively
 
@@ -55,4 +54,4 @@ docker run --rm -it --privileged --device=/dev/kfd --device=/dev/dri --network=h
 and fired up vllm to server GLM-4.7-Flash unquantized with
 `vllm serve zai-org/GLM-4.7-Flash --port 8080 --gpu-memory-utilization 0.9 --enable-auto-tool-choice --tool-call-parser glm47`
 
-It took ~40sec to process the initial context on llama.cpp vs. ~14 secs on vLLM. 
+It took ~40sec to process the initial context on llama.cpp vs. ~14 secs on vLLM.
