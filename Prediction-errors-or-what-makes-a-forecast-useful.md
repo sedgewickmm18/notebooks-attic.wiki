@@ -33,7 +33,7 @@ The authors of [Tilde-Q](https://arxiv.org/pdf/2210.15050) departed from DILATE 
 
 They started with a table of 6 ways to distort a time series instance
 
-<img height=60% width=60%  src"https://github.com/user-attachments/assets/b30ffd36-8bc2-4810-965a-a9f42173b807" />
+<img height=60% width=60%  src="https://github.com/user-attachments/assets/b30ffd36-8bc2-4810-965a-a9f42173b807" />
 
 
 and derive a loss function with 3 separate terms to focus on these 6 distortions.
